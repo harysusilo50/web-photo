@@ -21,7 +21,6 @@ use Illuminate\Support\Facades\Route;
 */
 
 Auth::routes();
-Route::get('/dashboard', [HomeController::class, 'index'])->name('home');
 Route::get('login', [LoginController::class, 'showLoginForm'])->name('login');
 Route::get('/penyuluhan', [PenyuluhanController::class, 'index'])->name('penyuluhan.index');
 Route::get('/penyuluhan/informasi-posyandu', [PenyuluhanController::class, 'information'])->name('penyuluhan.informasi.index');
@@ -36,6 +35,7 @@ Route::get('/', function () {
 })->name('company.profile');
 
 Route::group(['middleware' => 'auth'], function () {
+    Route::get('/dashboard', [HomeController::class, 'index'])->name('home');
     // User
     Route::resource('user', UserController::class);
     Route::get('report/user', [UserController::class, 'export_pdf'])->name('user.report');
