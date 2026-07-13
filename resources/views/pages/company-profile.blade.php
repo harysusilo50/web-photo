@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GTS Photoshoot</title>
+    <title>GTS Photoworks</title>
 
     <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
@@ -159,7 +159,7 @@
     <!-- Navbar -->
     <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
         <div class="container">
-            <a class="navbar-brand fw-bold" href="#">GTS Photoshoot</a>
+            <a class="navbar-brand fw-bold" href="#">GTS Photoworks</a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
                 aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
@@ -256,7 +256,7 @@
         <div class="container">
             <h2 class="text-center section-title">Galeri Karya Kami</h2>
             <div class="row g-4">
-                <div class="col-md-4"><img src="https://images.unsplash.com/photo-1761839258513-099c3121d72d?q=80&w=2070" class="img-fluid portfolio-img" alt="Portfolio 1"></div>
+                <div class="col-md-4"><img src="./img/portofolio/EPS02SC3 (17).JPG" class="img-fluid portfolio-img" alt="Portfolio 1"></div>
                 <div class="col-md-4"><img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?q=80&w=2070" class="img-fluid portfolio-img" alt="Portfolio 2"></div>
                 <div class="col-md-4"><img src="https://images.unsplash.com/photo-1485178575877-1a13bf489dfe?q=80&w=2070" class="img-fluid portfolio-img" alt="Portfolio 3"></div>
                 <div class="col-md-4"><img src="https://images.unsplash.com/photo-1764591696226-ea4e8d655bc7?q=80&w=2070" class="img-fluid portfolio-img" alt="Portfolio 4"></div>
@@ -276,7 +276,7 @@
                 </div>
                 <div class="col-md-6">
                     <p class="lead fw-bold">Lebih dari sekadar penyedia jasa, kami adalah pencerita visual.</p>
-                    <p>Berawal dari hasrat untuk menangkap keindahan dalam setiap detik, GTS Photoshoot didirikan untuk memberikan hasil fotografi yang tidak hanya indah secara visual, tetapi juga kaya akan makna dan emosi. Tim kami terdiri dari fotografer berpengalaman yang berdedikasi untuk memberikan karya terbaik bagi setiap klien.</p>
+                    <p>Berawal dari hasrat untuk menangkap keindahan dalam setiap detik, GTS Photoworks didirikan untuk memberikan hasil fotografi yang tidak hanya indah secara visual, tetapi juga kaya akan makna dan emosi. Tim kami terdiri dari fotografer berpengalaman yang berdedikasi untuk memberikan karya terbaik bagi setiap klien.</p>
                     <p>Visi kami adalah menjadi mitra terpercaya Anda dalam mengabadikan momen-momen paling berharga, mengubahnya menjadi kenangan abadi yang dapat Anda nikmati seumur hidup.</p>
                 </div>
             </div>
@@ -335,7 +335,7 @@
     <!-- Footer -->
     <footer class="footer py-4">
         <div class="container text-center">
-            <p class="mb-0">&copy; 2025 GTS Photoshoot. All Rights Reserved.</p>
+            <p class="mb-0">&copy; 2025 GTS Photoworks. All Rights Reserved.</p>
         </div>
     </footer>
 

@@ -34,7 +34,7 @@
                 <div class="card mb-0">
                     <div class="card-body">
                         <a href="{{ route('company.profile') }}" class="brand-title text-center d-block py-3 w-100">
-                            GTS Photoshoot
+                            GTS Photoworks
                         </a>
                         <p class="text-center mb-4">Silakan masuk untuk mengakses dasbor Anda.</p>
                         <form method="POST" action="{{ route('login') }}">

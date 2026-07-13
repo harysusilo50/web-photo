@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Konfirmasi Pembayaran - GTS Photoshoot</title>
+    <title>Konfirmasi Pembayaran - GTS Photoworks</title>
 
     <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -107,9 +107,9 @@
                     <p>Silakan lakukan transfer ke rekening berikut:</p>
                     <hr>
                     <p class="mb-0">
-                        <strong>Bank BCA</strong><br>
-                        No. Rekening: <strong>1234567890</strong><br>
-                        Atas Nama: <strong>PT. Fotografi Keren</strong>
+                        <strong>Bank BNI</strong><br>
+                        No. Rekening: <strong>1313619029</strong><br>
+                        Atas Nama: <strong>I Gede Eka Pahlguna</strong>
                     </p>
                 </div>
 

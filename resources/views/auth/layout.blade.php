@@ -10,7 +10,7 @@
     {{-- <link href="{{ asset('img/logo.png') }}" rel="icon" /> --}}
     @include('layout.css')
     @yield('css')
-    <title>@yield('title') | Dashboard GTS Photoshoot</title>
+    <title>@yield('title') | Dashboard GTS Photoworks</title>
 </head>
 
 <body>

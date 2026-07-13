@@ -9,7 +9,7 @@
     <meta name="author" content="">
     @include('layout.css')
     <link rel="icon" href="{{ asset('img/logo.png') }}" type="image/x-icon">
-    <title>@yield('title') | Dashboard GTS Photoshoot</title>
+    <title>@yield('title') | Dashboard GTS Photoworks</title>
 </head>
 
 <body id="page-top">
@@ -28,7 +28,7 @@
         <footer class="sticky-footer bg-white">
             <div class="container my-auto">
                 <div class="copyright text-center my-auto">
-                    <span>Copyright &copy; GTS Photoshoot</span>
+                    <span>Copyright &copy; GTS Photoworks</span>
                 </div>
             </div>
         </footer>

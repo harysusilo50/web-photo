@@ -169,9 +169,9 @@
 
                         <div style="background-color: #f8f9fa; padding: 15px; border-radius: 5px;">
                             <p style="margin: 0; line-height: 1.6;">
-                                <strong>Bank BCA</strong>
-                                <br> No. Rekening: <strong>1234567890</strong>
-                                <br> Atas Nama: <strong>PT. Fotografi Keren</strong>
+                                <strong>Bank BNI</strong>
+                                <br> No. Rekening: <strong>1313619029</strong>
+                                <br> Atas Nama: <strong>I Gede Eka Pahlguna</strong>
                             </p>
                         </div>
 
@@ -193,11 +193,11 @@
                         </p>
 
                         <p style="color:#555; line-height: 1.5;">Terima kasih,<br>
-                            <strong>Tim GTS Photoshoot</strong>
+                            <strong>Tim GTS Photoworks</strong>
                         </p>
                     </div>
                     <div class="footer">
-                        &copy; {{ date('Y') }} GTS Photoshoot. All rights reserved.
+                        &copy; {{ date('Y') }} GTS Photoworks. All rights reserved.
                     </div>
                 </div>
             </td>
