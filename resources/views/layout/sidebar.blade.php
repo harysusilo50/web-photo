@@ -49,6 +49,20 @@
                                 <span class="hide-menu">Data Customer</span>
                             </a>
                         </li>
+
+                        <li class="nav-small-cap">
+                            <i class="ti ti-package nav-small-cap-icon fs-4"></i>
+                            <span class="hide-menu">Data Paket</span>
+                        </li>
+                        <li class="sidebar-item">
+                            <a class="sidebar-link {{ Request::is('paket/*') ? 'active' : '' }}"
+                                href="{{ route('admin.paket.index') }}" aria-expanded="false">
+                                <span>
+                                    <i class="ti ti-package"></i>
+                                </span>
+                                <span class="hide-menu">Data Katalog Paket</span>
+                            </a>
+                        </li>
                     @endif
 
                     {{-- <li class="nav-small-cap">

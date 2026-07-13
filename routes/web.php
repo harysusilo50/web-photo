@@ -1,12 +1,17 @@
 <?php
 
+use App\Http\Controllers\Admin\PaketController;
 use App\Http\Controllers\Pages\UserController;
 use App\Http\Controllers\Pages\HomeController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Pages\DataKesehatanController;
+use App\Http\Controllers\Pages\GenerateTransactionController;
 use App\Http\Controllers\Pages\KonsultasiController;
 use App\Http\Controllers\Pages\PenyuluhanController;
+use App\Mail\BillingPaymentEmail;
+use App\Models\Paket;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -31,8 +36,14 @@ Route::get('/penyuluhan/artikel_mental/show/{id}', [PenyuluhanController::class,
 Route::get('/penyuluhan/artikel_kesehatan/show/{id}', [PenyuluhanController::class, 'artikel_kesehatan_show'])->name('penyuluhan.artikel_kesehatan.show');
 
 Route::get('/', function () {
-    return view('pages.company-profile');
+    $pakets = Paket::all();
+    return view('pages.company-profile',compact('pakets'));
 })->name('company.profile');
+
+Route::get('/generate-transaction', [GenerateTransactionController::class, 'redirectPage'])->name('redirectPage');
+Route::post('/generate-billing', [GenerateTransactionController::class, 'createPaymentBilling'])->name('createPaymentBilling');
+Route::get('/payment-confirmation', [GenerateTransactionController::class, 'paymentConfirmation'])->name('payment.confirmation');
+Route::post('/payment-confirmation/upload', [GenerateTransactionController::class, 'uploadPaymentProof'])->name('payment.upload');
 
 Route::group(['middleware' => 'auth'], function () {
     Route::get('/dashboard', [HomeController::class, 'index'])->name('home');
@@ -42,6 +53,10 @@ Route::group(['middleware' => 'auth'], function () {
     Route::get('profile', [UserController::class, 'profil'])->name('user.profil');
     Route::put('profile/update', [UserController::class, 'update_profil'])->name('user.update-profil');
 
+    // Data Paket
+    Route::group(['prefix' => 'admin/','as'=>'admin.'], function () {
+        Route::resource('paket', PaketController::class);
+    });
     // Data Kesehatan
     Route::resource('data-kesehatan', DataKesehatanController::class);
 

@@ -131,11 +131,31 @@
             font-size: 3rem;
             color: #212529;
         }
+
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 40px;
+            right: 40px;
+            background-color: #25d366;
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 3px #999;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s;
+            text-decoration: none;
+        }
     </style>
 </head>
 
 <body>
-
+    @include('sweetalert::alert')
     <!-- Navbar -->
     <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
         <div class="container">
@@ -147,6 +167,7 @@
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto">
                     <li class="nav-item"><a class="nav-link" href="#services">Layanan</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#packages">Paket</a></li>
                     <li class="nav-item"><a class="nav-link" href="#portfolio">Portofolio</a></li>
                     <li class="nav-item"><a class="nav-link" href="#about">Tentang Kami</a></li>
                     <li class="nav-item"><a class="nav-link" href="#contact">Kontak</a></li>
@@ -203,6 +224,33 @@
         </div>
     </section>
 
+    <!-- Packages Section -->
+    <section id="packages" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center section-title">Pilihan Paket Kami</h2>
+            <div class="row g-4 justify-content-center">
+                @isset($pakets)
+                    @foreach ($pakets as $paket)
+                        <div class="col-lg-4 col-md-6">
+                            <div class="card service-card h-100">
+                                <img src="{{ $paket->format_img }}" class="card-img-top rounded-0" alt="{{ $paket->nama }}"
+                                    style="height: 250px; object-fit: cover;">
+                                <div class="card-body d-flex flex-column">
+                                    <h5 class="card-title fw-bold">{{ $paket->nama }}</h5>
+                                    <h6 class="card-subtitle mb-2 text-muted">Rp.
+                                        {{ number_format($paket->harga, 0, ',', '.') }}</h6>
+                                    <div class="card-text flex-grow-1">{!! $paket->deskripsi !!}</div>
+                                    {{-- <a href="#contact" class="btn btn-dark mt-3 align-self-start">Pesan Paket Ini</a> --}}
+                                </div>
+                            </div>
+                        </div>
+                    @endforeach
+                @endisset
+            </div>
+        </div>
+    </section>
+
+
     <!-- Portfolio Section -->
     <section id="portfolio" class="py-5 bg-light">
         <div class="container">
@@ -239,44 +287,50 @@
     <section id="contact" class="py-5 bg-light">
         <div class="container">
             <h2 class="text-center section-title">Hubungi Kami</h2>
-            <p class="text-center mb-5">Punya pertanyaan atau ingin memesan sesi foto? Jangan ragu untuk menghubungi kami.</p>
+            <p class="text-center mb-5">Punya pertanyaan atau ingin memesan sesi foto? Jangan ragu untuk menghubungi kami. <br>
+                <small class="text-danger">*pastikan alamat email dan nomor whatsapp anda aktif</small></p>
             <div class="row">
                 <div class="col-md-8 mx-auto">
-                    <form>
-                        <div class="mb-3"><input type="text" class="form-control" placeholder="Nama Anda" name="nama"></div>
-                        <div class="mb-3"><input type="email" class="form-control" placeholder="Email Anda" name="email"></div>
-                        <div class="mb-3"><input type="text" class="form-control" placeholder="0812345678910" name="no_hp"></div>
+                    <form id="booking-form">
+                        @csrf
+                        <div class="mb-3"><input type="text" class="form-control" placeholder="Nama Anda" name="nama" required></div>
+                        <div class="mb-3"><input type="email" class="form-control" placeholder="yourname@example.com" name="email" required></div>
+                        <div class="mb-3"><input type="tel" class="form-control" id="no_hp" placeholder="0812345678910" name="no_hp" required></div>
                         <div class="mb-3">
-                            <select class="form-select" name="service_package">
-                                <option selected disabled>Pilih Jenis Layanan/Paket</option>
-                                <option value="pernikahan">Fotografi Pernikahan</option>
-                                <option value="keluarga">Potret & Keluarga</option>
-                                <option value="acara">Acara & Korporat</option>
-                                <option value="produk">Fotografi Produk</option>
+                            <select class="form-select" name="paket_id" required>
+                                <option value="" selected disabled>Pilih Jenis Layanan/Paket</option>
+                                @isset($pakets)
+                                    @foreach ($pakets as $paket)
+                                        <option value="{{ $paket->id }}">{{ $paket->nama }}</option>
+                                    @endforeach
+                                @endisset
                             </select>
                         </div>
                         <div class="row">
                             <div class="col-md-6 mb-3">
                                 <label for="start_date" class="form-label">Tanggal Mulai Booking</label>
-                                <input type="date" class="form-control" id="start_date" name="start_date">
+                                <input type="date" class="form-control" id="start_date" name="start_date" required>
                             </div>
                             <div class="col-md-6 mb-3">
                                 <label for="end_date" class="form-label">Tanggal Berakhir Booking</label>
-                                <input type="date" class="form-control" id="end_date" name="end_date">
+                                <input type="date" class="form-control" id="end_date" name="end_date" required>
                             </div>
                         </div>
-                        <div class="mb-3"><textarea class="form-control" rows="5" placeholder="Pesan Anda"></textarea></div>
-                        <div class="text-center d-grid gap-2 d-sm-flex justify-content-sm-center">
-                            <button type="submit" class="btn btn-dark btn-lg">Booking Sekarang</button>
-                            <a href="https://wa.me/6281234567890?text=Halo,%20saya%20tertarik%20dengan%20jasa%20fotografi%20Anda." target="_blank" class="btn btn-success btn-lg">
-                                <i class="ti ti-brand-whatsapp"></i> Hubungi via WhatsApp
-                            </a>
+                        <div class="mb-3"><textarea class="form-control" name="deskripsi" rows="5" placeholder="Pesan Anda" required></textarea></div>
+                        <div class="text-center d-grid">
+                            <button type="submit" id="submit-btn" class="btn btn-dark btn-lg">Booking Sekarang</button>
                         </div>
                     </form>
                 </div>
             </div>
         </div>
     </section>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/6281234567890?text=Halo,%20saya%20tertarik%20dengan%20jasa%20fotografi%20Anda." class="whatsapp-float"
+        target="_blank" title="Hubungi via WhatsApp">
+        <i class="ti ti-brand-whatsapp"></i>
+    </a>
 
     <!-- Footer -->
     <footer class="footer py-4">
@@ -285,11 +339,7 @@
         </div>
     </footer>
 
-    <!-- Bootstrap 5 JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-C6RzsynM9kWDrMNeT8SoiGfaeIUA90mB4Dq78iNl6r7eLwAHEADvj_fHIIOTgA" crossorigin="anonymous">
-    </script>
-
+    @include('layout.js')
     <script>
         const nav = document.querySelector('.navbar');
         window.addEventListener('scroll', function() {
@@ -301,6 +351,94 @@
                 nav.classList.add('navbar-dark');
             }
         });
+
+        $(document).ready(function () {
+
+            // Fungsi utama untuk cek semua validasi
+            function validateForm() {
+                let isValid = true;
+                let today = new Date().toISOString().split('T')[0];
+
+                // 1. Validasi required
+                $('#booking-form [required]').each(function () {
+                    if ($(this).val() === '' || $(this).val() === null) {
+                        isValid = false;
+                    }
+                });
+
+                // 2. Validasi Tanggal
+                const startDate = $('#start_date').val();
+                const endDate = $('#end_date').val();
+
+                if (startDate && startDate < today) {
+                    isValid = false;
+                    $('#start_date')[0].setCustomValidity("Tanggal tidak boleh kurang dari hari ini.");
+                } else {
+                    $('#start_date')[0].setCustomValidity("");
+                }
+
+                if (endDate && startDate && endDate < startDate) {
+                    isValid = false;
+                    $('#end_date')[0].setCustomValidity("Tanggal berakhir tidak boleh sebelum tanggal mulai.");
+                } else {
+                    $('#end_date')[0].setCustomValidity("");
+                }
+
+                // 3. Validasi Nomor Telepon real-time
+                let phoneInput = $('#no_hp');
+                let phoneNumber = phoneInput.val();
+                let cleanedPhone = phoneNumber.replace(/\D/g, '');
+
+                // Format 62 → 0
+                if (cleanedPhone.startsWith('62')) {
+                    cleanedPhone = '0' + cleanedPhone.substring(2);
+                }
+
+                // Update input saat user mengetik
+                phoneInput.val(cleanedPhone);
+
+                if (cleanedPhone.length < 8) {
+                    isValid = false;
+                    phoneInput[0].setCustomValidity("Masukkan minimal 8 digit angka.");
+                } else {
+                    phoneInput[0].setCustomValidity("");
+                }
+
+                // Enable / disable submit button
+                $('#submit-btn').prop('disabled', !isValid);
+
+                return isValid;
+            }
+
+            // Jalankan validasi saat user mengetik / memilih
+            $('#booking-form input, #booking-form select').on('input change', function () {
+                validateForm();
+            });
+
+
+            // Eksekusi jika submit ditekan dan validasi lolos
+            $('#booking-form').on('submit', function (event) {
+                event.preventDefault();
+
+                if (!validateForm()) return;
+
+                // Buat token Base64
+                const formData = $(this).serializeArray();
+                const data = {};
+                $.each(formData, function (i, field) {
+                    data[field.name] = field.value;
+                });
+
+                const jsonString = JSON.stringify(data);
+                const base64Token = btoa(jsonString);
+                const redirectUrl = `{{ route('redirectPage') }}?token=${base64Token}`;
+
+                window.location.href = redirectUrl;
+            });
+
+        });
+
+
     </script>
 </body>
 

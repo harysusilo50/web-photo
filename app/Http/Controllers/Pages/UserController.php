@@ -16,12 +16,12 @@ class UserController extends Controller
     public function index(Request $request)
     {
         $data = User::where('role', '!=', 'admin')->get();
-        return view('pages.user.index', compact('data'));
+        return view('pages.admin.user.index', compact('data'));
     }
 
     public function create()
     {
-        return view('pages.user.create');
+        return view('pages.admin.user.create');
     }
 
     public function store(Request $request)
@@ -63,7 +63,7 @@ class UserController extends Controller
     public function edit($id)
     {
         $user = User::findOrFail($id);
-        return view('pages.user.edit', compact('user'));
+        return view('pages.admin.user.edit', compact('user'));
     }
 
     public function update(Request $request, $id)
@@ -116,14 +116,14 @@ class UserController extends Controller
     {
         $user = User::all();
 
-        $pdf = Pdf::loadview('pages.user.report', ['user' => $user])->setPaper('a4', 'landscape');
+        $pdf = Pdf::loadview('pages.admin.user.report', ['user' => $user])->setPaper('a4', 'landscape');
         return $pdf->stream('user-report_' . now() . '.pdf');
     }
 
     public function profil()
     {
         $user = User::findOrFail(Auth::id());
-        return view('pages.user.profil', compact('user'));
+        return view('pages.admin.user.profil', compact('user'));
     }
 
     public function update_profil(Request $request)
